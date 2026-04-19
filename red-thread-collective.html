@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Red Thread Collective</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #C0152A;
+    --rose: #E8304A;
+    --blush: #F2A0AD;
+    --petal: #FDE8EC;
+    --deep: #1A0508;
+    --warm-white: #FFF8F9;
+    --thread-pink: #FF6B82;
+    --soft-rose: #FAD4DA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── THREAD DECORATION ── */
+  .thread-line {
+    position: fixed;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--blush) 20%, var(--crimson) 60%, transparent);
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .thread-line::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--crimson);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 248, 249, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--soft-rose);
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--crimson);
+    letter-spacing: 0.01em;
+  }
+  .nav-brand span {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+
+  .nav-cta {
+    background: var(--crimson);
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rose) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 100px 80px 120px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(232, 48, 74, 0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(192, 21, 42, 0.05) 0%, transparent 60%);
+  }
+
+  /* Decorative thread curves */
+  .hero-threads {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-threads svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--crimson);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--crimson);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #5a1a22;
+    max-width: 480px;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .sdg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--petal);
+    border: 1px solid var(--blush);
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--crimson);
+    margin-bottom: 44px;
+    letter-spacing: 0.04em;
+  }
+  .sdg-badge .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--crimson);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--crimson);
+    color: white;
+    padding: 15px 34px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--crimson);
+    padding: 15px 34px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--blush);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--crimson); background: var(--petal); }
+
+  /* ── IMPACT STRIP ── */
+  .impact-strip {
+    background: var(--crimson);
+    color: white;
+    padding: 36px 100px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .impact-stat {
+    text-align: center;
+  }
+  .impact-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+  .impact-stat .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .impact-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 100px 100px 120px;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--crimson);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--deep);
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--crimson); }
+
+  .section-lead {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #5a1a22;
+    max-width: 560px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    background: var(--petal);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+  }
+
+  .step-card {
+    background: white;
+    padding: 44px 36px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .step-card:hover { transform: translateY(-3px); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--petal);
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .step-icon {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--deep);
+  }
+
+  .step-card p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #7a3040;
+  }
+
+  .step-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--crimson);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  /* ── TABS ── */
+  .tab-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 2px solid var(--soft-rose);
+  }
+
+  .tab-btn {
+    padding: 14px 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9a6070;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--crimson);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--crimson);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── FORMS ── */
+  .form-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .form-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .form-intro h3 em { font-style: italic; color: var(--crimson); }
+
+  .form-intro p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #7a3040;
+    margin-bottom: 28px;
+  }
+
+  .what-you-get {
+    background: var(--petal);
+    border-left: 3px solid var(--crimson);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+  }
+  .what-you-get h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 12px;
+  }
+  .what-you-get ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .what-you-get ul li {
+    font-size: 0.85rem;
+    color: var(--deep);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .what-you-get ul li::before {
+    content: '✦';
+    color: var(--crimson);
+    font-size: 0.6rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .tally-embed-container {
+    background: white;
+    border: 1px solid var(--soft-rose);
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tally-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .tally-icon {
+    width: 56px; height: 56px;
+    background: var(--petal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .tally-placeholder h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .tally-placeholder p {
+    font-size: 0.85rem;
+    color: #9a6070;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  .tally-placeholder .btn-primary {
+    margin-top: 8px;
+  }
+
+  .tally-steps {
+    border-top: 1px solid var(--soft-rose);
+    padding: 20px 28px;
+    background: var(--warm-white);
+  }
+  .tally-steps p {
+    font-size: 0.75rem;
+    color: #9a6070;
+    letter-spacing: 0.04em;
+  }
+  .tally-steps strong { color: var(--crimson); }
+
+  /* ── DIRECTORY ── */
+  #directory {
+    background: var(--warm-white);
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 18px;
+    border: 1.5px solid var(--soft-rose);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--deep);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--crimson); }
+  .search-input::placeholder { color: #c4a0a8; }
+
+  .filter-select {
+    padding: 13px 18px;
+    border: 1.5px solid var(--soft-rose);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--deep);
+    background: white;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C0152A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+  }
+  .filter-select:focus { border-color: var(--crimson); }
+
+  .results-note {
+    font-size: 0.78rem;
+    color: #9a6070;
+    margin-bottom: 36px;
+    letter-spacing: 0.04em;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .profile-card {
+    background: white;
+    border: 1px solid var(--soft-rose);
+    border-radius: 4px;
+    padding: 32px;
+    transition: box-shadow 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--thread-pink));
+  }
+  .profile-card:hover {
+    box-shadow: 0 8px 32px rgba(192, 21, 42, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .profile-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .profile-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .profile-meta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .profile-meta .role {
+    font-size: 0.78rem;
+    color: #9a6070;
+    letter-spacing: 0.04em;
+  }
+
+  .profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .profile-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    background: var(--petal);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .profile-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #5a1a22;
+    margin-bottom: 20px;
+  }
+
+  .profile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--petal);
+  }
+
+  .hours-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--crimson);
+    font-weight: 500;
+  }
+  .hours-badge .h-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .connect-btn {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    background: none;
+    border: 1px solid var(--blush);
+    padding: 7px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .connect-btn:hover {
+    background: var(--crimson);
+    color: white;
+    border-color: var(--crimson);
+  }
+
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px;
+    color: #9a6070;
+    font-size: 0.9rem;
+  }
+
+  /* ── IMPACT LOG ── */
+  #impact {
+    background: var(--deep);
+    color: white;
+  }
+
+  #impact .section-eyebrow { color: var(--blush); }
+  #impact .section-eyebrow::before { background: var(--blush); }
+  #impact .section-title { color: white; }
+  #impact .section-lead { color: rgba(255,255,255,0.65); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .impact-big-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+
+  .big-num-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 32px 28px;
+  }
+
+  .big-num-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--blush);
+    line-height: 1;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .big-num-card .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .log-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .log-entry {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--blush);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .log-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .log-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+  }
+  .log-hours {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--blush);
+  }
+
+  .log-detail {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .log-org {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--thread-pink);
+  }
+
+  .log-cta-box {
+    background: rgba(192, 21, 42, 0.15);
+    border: 1px solid rgba(192, 21, 42, 0.3);
+    padding: 28px;
+    border-radius: 4px;
+    margin-top: 24px;
+  }
+  .log-cta-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+  }
+  .log-cta-box p {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 5, 8, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 4px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-header {
+    background: var(--crimson);
+    color: white;
+    padding: 28px 36px;
+  }
+  .modal-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .modal-header p { font-size: 0.83rem; opacity: 0.8; }
+
+  .modal-body { padding: 36px; }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 24px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-profile-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .detail-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blush);
+    font-weight: 500;
+  }
+  .detail-value {
+    font-size: 0.9rem;
+    color: var(--deep);
+    line-height: 1.55;
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .modal-contact {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--petal);
+  }
+  .modal-contact p {
+    font-size: 0.83rem;
+    color: #9a6070;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,0.5);
+    padding: 48px 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+  }
+  .footer-brand span { font-style: italic; font-weight: 400; color: var(--blush); }
+
+  .footer-sdg {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.7;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 24px; }
+    section { padding: 60px 24px; }
+    .impact-strip { padding: 36px 24px; }
+    .form-wrapper { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .thread-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="thread-line"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">The Red Thread <span>Collective</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="#directory">Directory</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#join" class="nav-cta">Pledge Your Time</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-threads">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M500 0 Q300 200 450 400 Q600 600 350 800" stroke="#C0152A" stroke-width="1" opacity="0.12"/>
+      <path d="M550 0 Q250 250 480 450 Q650 620 300 800" stroke="#E8304A" stroke-width="0.5" opacity="0.08"/>
+      <path d="M400 0 Q500 300 300 500 Q100 700 400 900" stroke="#F2A0AD" stroke-width="1.5" opacity="0.15"/>
+      <path d="M600 150 Q400 300 500 500 Q600 650 400 800" stroke="#C0152A" stroke-width="0.8" opacity="0.1"/>
+      <circle cx="450" cy="320" r="120" stroke="#F2A0AD" stroke-width="0.5" opacity="0.12"/>
+      <circle cx="380" cy="520" r="80" stroke="#C0152A" stroke-width="0.5" opacity="0.08"/>
+      <!-- Thread nodes -->
+      <circle cx="450" cy="200" r="3" fill="#C0152A" opacity="0.3"/>
+      <circle cx="480" cy="420" r="4" fill="#E8304A" opacity="0.25"/>
+      <circle cx="380" cy="600" r="3" fill="#F2A0AD" opacity="0.3"/>
+      <circle cx="500" cy="100" r="2" fill="#C0152A" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">SDG Goal 8 · Decent Work & Economic Growth</div>
+    <h1>HR expertise,<br><em>given freely.</em></h1>
+    <p class="hero-sub">A collective of HR professionals pledging their time, knowledge, and craft to nonprofits and social enterprises who need it most.</p>
+    <div class="sdg-badge">
+      <span class="dot"></span>
+      Tracking real hours. Measuring real impact. Building toward 2025 HR Awards.
+    </div>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Pledge Your Time</a>
+      <a href="#directory" class="btn-secondary">Find HR Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip" id="counters">
+  <div class="impact-stat">
+    <span class="num" id="hours-count">0</span>
+    <span class="label">Hours Pledged</span>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-stat">
+    <span class="num" id="members-count">0</span>
+    <span class="label">HR Professionals</span>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-stat">
+    <span class="num" id="orgs-count">0</span>
+    <span class="label">Organisations Supported</span>
+  </div>
+  <div class="impact-divider"></div>
+  <div class="impact-stat">
+    <span class="num" id="delivered-count">0</span>
+    <span class="label">Hours Delivered</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-eyebrow">The Model</div>
+  <h2 class="section-title">One commitment.<br><em>Lasting impact.</em></h2>
+  <p class="section-lead">The Red Thread Collective makes giving simple — pledge your expertise, get matched with organisations who need it, and log your impact so it counts.</p>
+
+  <div class="steps-grid fade-in">
+    <div class="step-card">
+      <span class="step-num">01</span>
+      <span class="step-icon">🧵</span>
+      <h3>HR Professionals Pledge</h3>
+      <p>Register your skills, how many hours you can give, and what kind of support you can offer — coaching, consulting, L&D design, and more.</p>
+      <span class="step-tag">For HR Professionals</span>
+    </div>
+    <div class="step-card">
+      <span class="step-num">02</span>
+      <span class="step-icon">🔍</span>
+      <h3>Organisations Search</h3>
+      <p>Nonprofits and social enterprises browse the directory, find the right expertise, and reach out directly to someone who can help.</p>
+      <span class="step-tag">For Nonprofits</span>
+    </div>
+    <div class="step-card">
+      <span class="step-num">03</span>
+      <span class="step-icon">🤝</span>
+      <h3>Work Gets Done</h3>
+      <p>Real coaching. Real consulting. Real learning sessions. The collective's expertise meets the places that need it most.</p>
+      <span class="step-tag">Together</span>
+    </div>
+    <div class="step-card">
+      <span class="step-num">04</span>
+      <span class="step-icon">📊</span>
+      <h3>Impact Is Logged</h3>
+      <p>Members return to log what they actually delivered — hours, outcomes, and stories. This builds the data for award submissions and public accountability.</p>
+      <span class="step-tag">Tracked</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="section-eyebrow">Join The Collective</div>
+  <h2 class="section-title">Two ways to be<br><em>part of this.</em></h2>
+  <p class="section-lead">Whether you have expertise to give or need support for your mission — there's a place for you in the Red Thread Collective.</p>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab('hr')">🧵 I'm an HR Professional</button>
+    <button class="tab-btn" onclick="switchTab('org')">🌱 I Represent an Organisation</button>
+    <button class="tab-btn" onclick="switchTab('log')">✦ Log My Impact</button>
+  </div>
+
+  <!-- HR PROFESSIONAL TAB -->
+  <div class="tab-panel active" id="tab-hr">
+    <div class="form-wrapper">
+      <div class="form-intro">
+        <h3>Pledge your<br><em>expertise.</em></h3>
+        <p>Join hundreds of HR professionals giving back through their skills. Your pledge goes into our searchable directory and counts toward collective impact at the 2025 HR Awards.</p>
+        <div class="what-you-get">
+          <h4>What you'll commit to</h4>
+          <ul>
+            <li>Your name, role, and a short bio in the public directory</li>
+            <li>The type of support you can offer (coaching, consulting, etc.)</li>
+            <li>A number of hours you're willing to give</li>
+            <li>Coming back to log what you actually delivered</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tally-embed-container">
+        <div class="tally-placeholder">
+          <div class="tally-icon">🧵</div>
+          <h4>HR Professional Pledge Form</h4>
+          <p>This form connects to your Google Sheet. Embed your Tally form here once it's created — it will feed directly into your directory database.</p>
+          <a href="https://tally.so" target="_blank" class="btn-primary">Create Form on Tally →</a>
+        </div>
+        <div class="tally-steps">
+          <p><strong>To set up:</strong> Create a Tally form → connect to Google Sheets → paste embed code here to replace this placeholder.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANISATION TAB -->
+  <div class="tab-panel" id="tab-org">
+    <div class="form-wrapper">
+      <div class="form-intro">
+        <h3>Tell us what<br><em>you need.</em></h3>
+        <p>Register your nonprofit or social enterprise. Describe what you're looking for so HR professionals can find and connect with you.</p>
+        <div class="what-you-get">
+          <h4>What to share</h4>
+          <ul>
+            <li>Your organisation's name, mission, and size</li>
+            <li>What type of HR support you're seeking</li>
+            <li>A description of your current challenge or need</li>
+            <li>Contact details for HR professionals to reach you</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tally-embed-container">
+        <div class="tally-placeholder">
+          <div class="tally-icon">🌱</div>
+          <h4>Organisation Registration Form</h4>
+          <p>This form connects to your Google Sheet. Embed your Tally form here once it's created — organisations will appear in the searchable directory.</p>
+          <a href="https://tally.so" target="_blank" class="btn-primary">Create Form on Tally →</a>
+        </div>
+        <div class="tally-steps">
+          <p><strong>To set up:</strong> Create a second Tally form for organisations → connect to a separate Google Sheet tab → paste embed code here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT LOG TAB -->
+  <div class="tab-panel" id="tab-log">
+    <div class="form-wrapper">
+      <div class="form-intro">
+        <h3>Log what you<br><em>delivered.</em></h3>
+        <p>You pledged. You showed up. Now record what you actually gave — this is the data that builds our collective story for the HR Awards and beyond.</p>
+        <div class="what-you-get">
+          <h4>What to log</h4>
+          <ul>
+            <li>Your name and the organisation you supported</li>
+            <li>Hours actually delivered (not just pledged)</li>
+            <li>The type of support provided</li>
+            <li>A brief description of the outcome or impact</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tally-embed-container">
+        <div class="tally-placeholder">
+          <div class="tally-icon">✦</div>
+          <h4>Impact Log Form</h4>
+          <p>This form feeds directly into your impact dashboard. Each submission adds to the collective hours count shown at the top of this page.</p>
+          <a href="https://tally.so" target="_blank" class="btn-primary">Create Form on Tally →</a>
+        </div>
+        <div class="tally-steps">
+          <p><strong>To set up:</strong> Create a third Tally form for impact logging → connect to Google Sheets → use the sheet data to update the counters above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORY -->
+<section id="directory">
+  <div class="section-eyebrow">Find Support</div>
+  <h2 class="section-title">Browse the<br><em>collective.</em></h2>
+  <p class="section-lead">Search by skill, service type, or availability. All profiles are HR professionals who have pledged their time.</p>
+
+  <div class="search-bar">
+    <input type="text" class="search-input" id="search-input" placeholder="Search by name, skill, or keyword…" oninput="filterProfiles()">
+    <select class="filter-select" id="filter-service" onchange="filterProfiles()">
+      <option value="">All Service Types</option>
+      <option>Coaching</option>
+      <option>Mentoring</option>
+      <option>Consulting / Advisory</option>
+      <option>Facilitation / Workshop delivery</option>
+      <option>CV / Career support</option>
+      <option>Speaking / Presenting</option>
+      <option>L&D / Learning design</option>
+      <option>Recruitment support</option>
+      <option>HR Strategy</option>
+      <option>Wellbeing support</option>
+      <option>HR Innovation & Technology</option>
+    </select>
+    <select class="filter-select" id="filter-hours" onchange="filterProfiles()">
+      <option value="">Any Availability</option>
+      <option value="2">2+ hours</option>
+      <option value="5">5+ hours</option>
+      <option value="10">10+ hours</option>
+    </select>
+  </div>
+  <p class="results-note" id="results-note">Showing all members · Add your Tally form data to populate with real profiles</p>
+
+  <div class="profile-grid" id="profile-grid">
+    <!-- Sample profiles -->
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-eyebrow">Impact Dashboard</div>
+  <h2 class="section-title">The work we've<br><em>done together.</em></h2>
+  <p class="section-lead">Every hour logged. Every organisation supported. This is the collective's story — in data.</p>
+
+  <div class="impact-grid fade-in">
+    <div>
+      <div class="impact-big-numbers">
+        <div class="big-num-card">
+          <span class="num">0</span>
+          <span class="label">Hours Delivered</span>
+        </div>
+        <div class="big-num-card">
+          <span class="num">0</span>
+          <span class="label">Members Active</span>
+        </div>
+        <div class="big-num-card">
+          <span class="num">0</span>
+          <span class="label">Orgs Supported</span>
+        </div>
+        <div class="big-num-card">
+          <span class="num">11</span>
+          <span class="label">Service Types</span>
+        </div>
+      </div>
+      <div class="log-cta-box">
+        <h4>Ready to add your hours?</h4>
+        <p>If you've delivered support through the collective, log it here. Your contribution counts toward our collective impact statement for the HR Awards.</p>
+        <a href="#join" class="btn-primary" onclick="switchTab('log'); return true;">Log My Hours</a>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom: 20px; opacity: 0.5; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4);">Recent Impact Logged</div>
+      <div class="log-entries" id="log-entries">
+        <div class="log-entry">
+          <div class="log-entry-header">
+            <span class="log-name">Sample Entry — Sarah K.</span>
+            <span class="log-hours">4 hrs</span>
+          </div>
+          <div class="log-detail">Career coaching sessions covering CV design and interview preparation for three candidates.</div>
+          <span class="log-org">→ City Mission Auckland</span>
+        </div>
+        <div class="log-entry">
+          <div class="log-entry-header">
+            <span class="log-name">Sample Entry — James W.</span>
+            <span class="log-hours">6 hrs</span>
+          </div>
+          <div class="log-detail">Facilitated a half-day leadership workshop for a team of frontline managers.</div>
+          <span class="log-org">→ Volunteering NZ</span>
+        </div>
+        <div class="log-entry">
+          <div class="log-entry-header">
+            <span class="log-name">Sample Entry — Maria T.</span>
+            <span class="log-hours">2 hrs</span>
+          </div>
+          <div class="log-detail">HR strategy advisory session on restructuring and team design.</div>
+          <span class="log-org">→ SPCA New Zealand</span>
+        </div>
+      </div>
+      <p style="font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 16px; font-style: italic;">Connect your Tally impact log form to Google Sheets and pull live data here using a simple fetch() call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">The Red Thread <span>Collective</span></div>
+    <div class="footer-sdg" style="margin-top: 8px;">SDG Goal 8 · Decent Work & Economic Growth</div>
+  </div>
+  <p>© 2025 The Red Thread Collective · Powered by purpose</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header" id="modal-header">
+      <h3 id="modal-name">Name</h3>
+      <p id="modal-role">Role</p>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-profile-detail">
+        <div class="detail-row">
+          <span class="detail-label">Services Offered</span>
+          <div class="modal-tags" id="modal-tags"></div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Hours Available</span>
+          <span class="detail-value" id="modal-hours"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">About</span>
+          <span class="detail-value" id="modal-bio"></span>
+        </div>
+        <div class="modal-contact">
+          <p>To connect with this member, reach out through The Red Thread Collective. All introductions are coordinated through the collective to ensure quality of match.</p>
+          <a href="#join" class="btn-primary" onclick="closeModalBtn()">Register Your Organisation to Connect</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SAMPLE PROFILES ──
+const profiles = [
+  {
+    name: "Aroha Williams",
+    role: "People & Culture Lead",
+    services: ["Coaching", "Mentoring", "HR Strategy"],
+    hours: 8,
+    bio: "15 years in P&C across NZ's health and education sectors. Passionate about equitable workplaces and Māori leadership development.",
+    color: "#C0152A"
+  },
+  {
+    name: "James Tū",
+    role: "Senior HR Business Partner",
+    services: ["Facilitation / Workshop delivery", "Consulting / Advisory"],
+    hours: 6,
+    bio: "Organisational development specialist with a background in the NGO sector. Loves facilitation that actually moves teams forward.",
+    color: "#8B1120"
+  },
+  {
+    name: "Sarah Kingsford",
+    role: "L&D Consultant",
+    services: ["L&D / Learning design", "CV / Career support", "Speaking / Presenting"],
+    hours: 10,
+    bio: "Learning designer and facilitator specialising in capability frameworks and eLearning. Keen to help smaller orgs build development culture.",
+    color: "#E8304A"
+  },
+  {
+    name: "Ben Harrington",
+    role: "Recruitment Director",
+    services: ["Recruitment support", "Mentoring", "CV / Career support"],
+    hours: 4,
+    bio: "20+ years in talent acquisition across FMCG and social enterprise. Can help with hiring strategy, job design, or candidate coaching.",
+    color: "#C0152A"
+  },
+  {
+    name: "Priya Mehta",
+    role: "Wellbeing & EAP Specialist",
+    services: ["Wellbeing support", "Coaching"],
+    hours: 5,
+    bio: "Registered psychologist working in the intersection of HR and mental health. Available for individual coaching and team wellbeing sessions.",
+    color: "#9D1A2A"
+  },
+  {
+    name: "David Chen",
+    role: "HR Technology Lead",
+    services: ["HR Innovation & Technology", "Consulting / Advisory", "HR Strategy"],
+    hours: 8,
+    bio: "HRIS implementation specialist and AI in HR enthusiast. Can help orgs evaluate, select, or optimise their HR technology stack.",
+    color: "#C0152A"
+  }
+];
+
+// ── RENDER PROFILES ──
+function renderProfiles(data) {
+  const grid = document.getElementById('profile-grid');
+  const note = document.getElementById('results-note');
+  if (!data.length) {
+    grid.innerHTML = '<div class="no-results">No profiles match your search. Try a different filter.</div>';
+    return;
+  }
+  note.textContent = `Showing ${data.length} member${data.length !== 1 ? 's' : ''} · Sample data — connect your Tally form to populate with real profiles`;
+  grid.innerHTML = data.map((p, i) => `
+    <div class="profile-card fade-in" style="transition-delay: ${i * 0.06}s">
+      <div class="profile-header">
+        <div class="profile-avatar" style="background: ${p.color}">${p.name.split(' ').map(n=>n[0]).join('')}</div>
+        <div class="profile-meta">
+          <h3>${p.name}</h3>
+          <div class="role">${p.role}</div>
+        </div>
+      </div>
+      <div class="profile-tags">
+        ${p.services.map(s => `<span class="profile-tag">${s}</span>`).join('')}
+      </div>
+      <p class="profile-desc">${p.bio.length > 120 ? p.bio.slice(0,120) + '…' : p.bio}</p>
+      <div class="profile-footer">
+        <div class="hours-badge">
+          <span class="h-num">${p.hours}</span> hrs available
+        </div>
+        <button class="connect-btn" onclick='openModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>View Profile</button>
+      </div>
+    </div>
+  `).join('');
+  observeFadeIns();
+}
+
+// ── FILTER ──
+function filterProfiles() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const service = document.getElementById('filter-service').value;
+  const minHours = parseInt(document.getElementById('filter-hours').value) || 0;
+
+  const filtered = profiles.filter(p => {
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.bio.toLowerCase().includes(q) || p.services.some(s => s.toLowerCase().includes(q)) || p.role.toLowerCase().includes(q);
+    const matchService = !service || p.services.includes(service);
+    const matchHours = p.hours >= minHours;
+    return matchQ && matchService && matchHours;
+  });
+  renderProfiles(filtered);
+}
+
+// ── MODAL ──
+function openModal(p) {
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-role').textContent = p.role;
+  document.getElementById('modal-hours').textContent = `${p.hours} hours available`;
+  document.getElementById('modal-bio').textContent = p.bio;
+  document.getElementById('modal-tags').innerHTML = p.services.map(s => `<span class="profile-tag">${s}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── TABS ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['hr','org','log'][i] === id);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, duration = 1800) {
+  let start = null;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── INTERSECTION OBSERVER ──
+function observeFadeIns() {
+  const els = document.querySelectorAll('.fade-in:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// Counters observer
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(document.getElementById('hours-count'), 420);
+      animateCounter(document.getElementById('members-count'), 87);
+      animateCounter(document.getElementById('orgs-count'), 34);
+      animateCounter(document.getElementById('delivered-count'), 218);
+      counterObs.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+counterObs.observe(document.getElementById('counters'));
+
+// ── INIT ──
+renderProfiles(profiles);
+observeFadeIns();
+
+// Keyboard close modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
